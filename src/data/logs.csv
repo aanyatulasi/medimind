@@ -1,15 +1,61 @@
-timestamp,patient_id,medication,action,dosage,notes
-2025-01-01 08:00:00,P001,Lisinopril,taken,10mg,Morning dose
-2025-01-01 20:00:00,P001,Lisinopril,missed,10mg,Evening dose
-2025-01-02 08:15:00,P001,Lisinopril,taken,10mg,Morning dose
-2025-01-02 20:05:00,P001,Lisinopril,taken,10mg,Evening dose
-2025-01-03 08:30:00,P001,Lisinopril,delayed,10mg,1 hour late
-2025-01-03 20:10:00,P001,Lisinopril,taken,10mg,Evening dose
-2025-01-04 09:00:00,P001,Lisinopril,delayed,10mg,1.5 hours late
-2025-01-04 20:00:00,P001,Lisinopril,taken,10mg,Evening dose
-2025-01-05 08:10:00,P001,Lisinopril,taken,10mg,Morning dose
-2025-01-05 20:00:00,P001,Lisinopril,taken,10mg,Evening dose
-2025-01-06 08:20:00,P001,Lisinopril,taken,10mg,Morning dose
-2025-01-06 20:00:00,P001,Lisinopril,missed,10mg,Evening dose
-2025-01-07 08:00:00,P001,Lisinopril,taken,10mg,Morning dose
-2025-01-07 20:00:00,P001,Lisinopril,taken,10mg,Evening dose
+Day,Time,Mood,Energy,Taken
+Thu,07:40,happy,7,1
+Thu,21:08,happy,5,1
+Fri,07:02,happy,6,1
+Fri,21:01,happy,8,1
+Sat,08:37,stressed,3,1
+Sat,21:10,neutral,7,1
+Sun,08:48,happy,8,1
+Sun,20:54,tired,3,0
+Mon,07:34,anxious,6,1
+Mon,21:18,tired,5,1
+Tue,07:45,happy,6,1
+Tue,19:05,energized,10,1
+Wed,08:40,happy,7,1
+Wed,21:17,energized,7,1
+Thu,09:10,stressed,4,1
+Thu,21:17,tired,4,1
+Fri,07:53,happy,5,1
+Fri,20:25,happy,7,1
+Sat,08:31,energized,10,1
+Sat,19:08,stressed,5,0
+Sun,09:27,neutral,6,0
+Sun,21:08,neutral,5,0
+Mon,09:09,happy,8,1
+Mon,20:24,tired,6,1
+Tue,07:35,tired,3,1
+Tue,20:34,stressed,5,1
+Wed,07:27,neutral,7,0
+Wed,19:48,neutral,5,0
+Thu,09:19,neutral,6,1
+Thu,19:48,neutral,5,1
+Fri,07:31,happy,7,1
+Fri,20:53,happy,6,0
+Sat,07:05,stressed,3,0
+Sat,19:34,happy,8,0
+Sun,08:10,neutral,8,0
+Sun,21:59,stressed,4,0
+Mon,09:25,tired,6,1
+Mon,19:28,happy,5,1
+Tue,09:37,happy,6,1
+Tue,21:45,happy,5,0
+Wed,08:55,happy,6,1
+Wed,19:31,neutral,8,1
+Thu,08:30,happy,5,1
+Thu,20:22,neutral,5,1
+Fri,07:41,happy,7,1
+Fri,19:06,happy,8,1
+Sat,08:11,neutral,5,1
+Sat,21:55,happy,5,0
+Sun,07:59,happy,8,1
+Sun,20:55,energized,8,1
+Mon,08:24,energized,10,1
+Mon,21:44,anxious,6,1
+Tue,07:18,anxious,3,1
+Tue,19:03,tired,4,1
+Wed,07:32,energized,7,1
+Wed,19:43,neutral,6,1
+Thu,09:02,happy,7,0
+Thu,21:13,stressed,4,1
+Fri,09:08,tired,6,1
+Fri,19:48,happy,5,1
