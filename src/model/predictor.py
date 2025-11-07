@@ -5,77 +5,93 @@ This script contains the AI model for predicting medication adherence.
 """
 import pandas as pd
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import LabelEncoder
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
 class MedicationAdherencePredictor:
     def __init__(self):
-        self.model = RandomForestClassifier(n_estimators=100, random_state=42)
-        self.features = [
-            'age', 'gender', 'medication_type', 'dosage', 
-            'time_since_prescription', 'previous_adherence'
-        ]
-        self.target = 'adherence'
+        self.model = LogisticRegression(random_state=42)
+        self.le_day = LabelEncoder()
+        self.le_mood = LabelEncoder()
     
-    def load_data(self, data_path):
+    def load_and_prepare_data(self, data_path):
         """Load and preprocess the medication data."""
         try:
-            self.data = pd.read_csv(data_path)
-            # Preprocessing steps would go here
+            # Load the data
+            df = pd.read_csv(data_path)
+            
+            # Encode categorical variables
+            df['Day'] = self.le_day.fit_transform(df['Day'])
+            df['Mood'] = self.le_mood.fit_transform(df['Mood'])
+            
+            # Prepare features and target
+            # We'll predict if the next dose will be missed based on current state
+            # So we shift the 'Taken' column to predict the next day's value
+            df['NextTaken'] = df['Taken'].shift(-1)
+            df = df.dropna()  # Remove the last row which will have NaN for NextTaken
+            
+            self.X = df[['Day', 'Mood', 'Energy']]
+            self.y = df['NextTaken'].astype(int)
+            
             return True
+            
         except Exception as e:
-            print(f"Error loading data: {e}")
+            print(f"Error loading and preparing data: {e}")
             return False
     
     def train(self):
         """Train the prediction model."""
-        if not hasattr(self, 'data'):
-            print("No data loaded. Please load data first.")
-            return False
-        
         try:
-            X = self.data[self.features]
-            y = self.data[self.target]
-            
-            # Convert categorical variables to numerical
-            X = pd.get_dummies(X)
-            
             # Split data
             X_train, X_test, y_train, y_test = train_test_split(
-                X, y, test_size=0.2, random_state=42
+                self.X, self.y, test_size=0.2, random_state=42
             )
             
             # Train model
             self.model.fit(X_train, y_train)
             
             # Evaluate
-            y_pred = self.model.predict(X_test)
-            accuracy = accuracy_score(y_test, y_pred)
-            print(f"Model trained with accuracy: {accuracy:.2f}")
+            train_accuracy = self.model.score(X_train, y_train)
+            test_accuracy = self.model.score(X_test, y_test)
+            
+            print(f"Training Accuracy: {train_accuracy*100:.2f}%")
+            print(f"Test Accuracy: {test_accuracy*100:.2f}%")
+            
             return True
             
         except Exception as e:
             print(f"Error during training: {e}")
             return False
     
-    def predict(self, patient_data):
-        """Predict medication adherence for a patient."""
-        try:
-            # Convert input to DataFrame and preprocess
-            patient_df = pd.DataFrame([patient_data])
-            patient_processed = pd.get_dummies(patient_df)
+    def predict_next_dose(self, day, mood, energy):
+        """Predict if the next dose will be taken.
+        
+        Args:
+            day: Day of the week (e.g., 'Mon', 'Tue', etc.)
+            mood: Current mood
+            energy: Energy level (1-10)
             
-            # Ensure all training features are present
-            for feature in self.features:
-                if feature not in patient_processed.columns:
-                    patient_processed[feature] = 0
+        Returns:
+            Dictionary with prediction and probability
+        """
+        try:
+            # Encode the input
+            day_encoded = self.le_day.transform([day])[0]
+            mood_encoded = self.le_mood.transform([mood])[0]
             
             # Make prediction
-            prediction = self.model.predict_proba(patient_processed)[0]
+            X = np.array([[day_encoded, mood_encoded, energy]])
+            proba = self.model.predict_proba(X)[0]
+            prediction = self.model.predict(X)[0]
+            
             return {
-                'probability_of_adherence': float(prediction[1]),
-                'prediction': int(prediction[1] > 0.5)
+                'will_take_medication': bool(prediction),
+                'probability': float(proba[1]),  # Probability of taking the medication
+                'day': day,
+                'mood': mood,
+                'energy': energy
             }
             
         except Exception as e:
@@ -88,18 +104,17 @@ if __name__ == "__main__":
     predictor = MedicationAdherencePredictor()
     
     # Load and prepare data
-    if predictor.load_data('data/medication_data.csv'):
+    import os
+    data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'logs.csv')
+    if predictor.load_and_prepare_data(data_path):
         # Train the model
         if predictor.train():
             # Example prediction
-            patient_example = {
-                'age': 45,
-                'gender': 'female',
-                'medication_type': 'statin',
-                'dosage': 'medium',
-                'time_since_prescription': 30,
-                'previous_adherence': 0.85
-            }
+            example_day = 'Mon'
+            example_mood = 'tired'
+            example_energy = 4
             
-            result = predictor.predict(patient_example)
-            print(f"Prediction result: {result}")
+            result = predictor.predict_next_dose(example_day, example_mood, example_energy)
+            print("\nExample Prediction:")
+            print(f"For {example_day}, mood: {example_mood}, energy: {example_energy}")
+            print(f"Will take next dose: {result['will_take_medication']} (confidence: {result['probability']*100:.1f}%)")
