@@ -9,21 +9,22 @@
 <body>
     <div class="container">
         <header>
-            <h1>MediMind</h1>
-            <p>AI-Powered Medication Adherence Prediction</p>
+            <h1>MediMind Dashboard</h1>
         </header>
         
         <main>
-            <section class="dashboard">
-                <div class="card">
-                    <h2>Adherence Prediction</h2>
-                    <div id="prediction-chart" class="chart"></div>
-                </div>
-                <div class="card">
-                    <h2>Statistics</h2>
-                    <div id="stats" class="stats"></div>
-                </div>
-            </section>
+            <div id="chart" class="card">
+                <!-- Chart will be rendered here -->
+            </div>
+            
+            <div id="prediction" class="card">
+                <!-- Adherence rate will be displayed here -->
+            </div>
+            
+            <div id="coach-feedback" class="card">
+                <h2>AI Coach</h2>
+                <div id="coach-message">Loading coach's advice...</div>
+            </div>
         </main>
         
         <footer>
@@ -31,6 +32,6 @@
         </footer>
     </div>
     
-    <script src="src/main.js"></script>
+    <script type="module" src="src/main.js"></script>
 </body>
 </html>
